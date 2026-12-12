@@ -1,0 +1,164 @@
+/*******************************************************************************************
+  SIMPL+ Module Information
+  (Fill in comments below)
+*******************************************************************************************/
+/*
+Dealer Name:
+System Name:
+System Number:
+Programmer:
+Comments:
+*/
+
+/*******************************************************************************************
+  Compiler Directives
+  (Uncomment and declare compiler directives as needed)
+*******************************************************************************************/
+// #ENABLE_DYNAMIC
+#SYMBOL_NAME "DSP1283 AES67 Source Subscriber"
+// #HINT ""
+// #DEFINE_CONSTANT
+#CATEGORY "28" // Receiver/Processor 
+// #PRINT_TO_TRACE
+// #DIGITAL_EXPAND 
+// #ANALOG_SERIAL_EXPAND 
+// #OUTPUT_SHIFT 
+// #HELP_PDF_FILE ""
+#DEFAULT_VOLATILE
+#ENABLE_STACK_CHECKING
+#ENABLE_TRACE
+// #ENCODING_ASCII
+// #ENCODING_UTF16
+// #ENCODING_INHERIT_FROM_PARENT
+// #ENCODING_INHERIT_FROM_PROGRAM
+/*
+#HELP_BEGIN
+   (add additional lines of help lines)
+#HELP_END
+*/
+
+/*******************************************************************************************
+  Include Libraries
+  (Uncomment and include additional libraries as needed)
+*******************************************************************************************/
+// #CRESTRON_LIBRARY ""
+// #USER_LIBRARY ""
+                  
+#INCLUDEPATH "C:\\Users\\gareth\\source\\repos\\DSP1283_AES67\\DSP1283_AES67\\bin\\Debug\\"
+#USER_SIMPLSHARP_LIBRARY "DSP1283_AES67" 
+
+/*******************************************************************************************
+  DIGITAL, ANALOG and SERIAL INPUTS and OUTPUTS
+  (Uncomment and declare inputs and outputs as needed)
+*******************************************************************************************/
+DIGITAL_INPUT auto_subscribe,subscribe[32],unsubscribe[32]; 
+ANALOG_INPUT subscribe_channel#[32];
+STRING_INPUT subscribe_ip$[32][16];
+// BUFFER_INPUT 
+
+// DIGITAL_OUTPUT 
+// ANALOG_OUTPUT 
+STRING_OUTPUT debug$;
+STRING_OUTPUT subscribe_ip_fb$[32];
+
+
+
+/*******************************************************************************************
+  Parameters
+*******************************************************************************************/
+STRING_PARAMETER dsp_address$[64];
+
+ 
+// Instantiate S#
+AES67DSP myAES67DSP;
+
+/*******************************************************************************************
+  Structure Definitions
+  (Uncomment and define structure definitions as needed)
+  Note:  Be sure to initialize all declared STRING variables as needed
+         For example, in Function Main: struct.myString = "";
+*******************************************************************************************/
+/*
+STRUCTURE MyStruct1
+{
+};
+
+MyStruct1 struct;
+*/
+
+/*******************************************************************************************
+  Global Variables
+  (Uncomment and declare global variables as needed)
+  Note:  Be sure to initialize all declared STRING variables as needed
+         For example, in Function Main: myString = "";
+*******************************************************************************************/
+// INTEGER
+// LONG_INTEGER
+// SIGNED_INTEGER
+// SIGNED_LONG_INTEGER
+// STRING
+
+/*******************************************************************************************
+  Functions
+*******************************************************************************************/
+
+Callback Function DSPStatusCB(STRING newstatus$)
+{
+	debug$=newstatus$;
+}
+
+Callback Function subUpdatedCB(INTEGER index, STRING newip$)
+{
+	subscribe_ip_fb$[index]=newip$;
+}
+
+
+/*******************************************************************************************
+  Event Handlers
+*******************************************************************************************/
+
+PUSH subscribe
+{
+	if (subscribe_ip$[GetLastModifiedArrayIndex()] <> "") {
+		myAES67DSP.subscribeRTP(GetLastModifiedArrayIndex(),subscribe_ip$[GetLastModifiedArrayIndex()],subscribe_channel#[GetLastModifiedArrayIndex()],4570);
+	}
+}
+
+
+
+PUSH unsubscribe
+{
+	myAES67DSP.unSubscribeRTP(GetLastModifiedArrayIndex());
+}
+
+/*
+RELEASE input
+{
+    // TODO:  Add code here
+}
+*/
+
+CHANGE subscribe_ip$
+{
+	if ((subscribe_ip$[GetLastModifiedArrayIndex()] <> "") && auto_subscribe = on) {
+		myAES67DSP.subscribeRTP(GetLastModifiedArrayIndex(),subscribe_ip$[GetLastModifiedArrayIndex()],subscribe_channel#[GetLastModifiedArrayIndex()],4570);
+	}
+}
+
+
+/*******************************************************************************************
+  Main()
+*******************************************************************************************/
+
+
+Function Main()
+{
+    WaitForInitializationComplete();
+
+    RegisterDelegate(myAES67DSP, DSPStatus, DSPStatusCB);
+    RegisterDelegate(myAES67DSP, subscribedIp, subUpdatedCB); 
+
+	myAES67DSP.init(dsp_address$);
+}
+
+
