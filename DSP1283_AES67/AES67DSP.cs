@@ -109,7 +109,7 @@ namespace DSP1283_AES67
                 var endpoint = new System.Net.IPEndPoint(dspAddress, DanteControlPort);
 
                 await udpClient.SendAsync(payload, payload.Length, endpoint);
-                DSPStatus($"Sent {payload.Length} bytes to {endpoint} sequence {payload[5]}");
+                // DSPStatus($"Sent {payload.Length} bytes to {endpoint} sequence {payload[5]}");
 
                 var receiveTask = udpClient.ReceiveAsync();
                 var completedTask = await Task.WhenAny(receiveTask, Task.Delay(2000));
