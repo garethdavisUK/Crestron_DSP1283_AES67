@@ -37,6 +37,11 @@ AES67 subscription manager for Crestron DSP-1283
 
 See: https://github.com/garethdavisUK/Crestron_DSP1283_AES67
 #HELP_END
+         
+
+// Maximum number of channels on the Dante device
+#DEFINE_CONSTANT MAX_CHANNEL 32
+
 
 /*******************************************************************************************
   Include Libraries
@@ -47,19 +52,19 @@ See: https://github.com/garethdavisUK/Crestron_DSP1283_AES67
 /*******************************************************************************************
   DIGITAL, ANALOG and SERIAL INPUTS and OUTPUTS
 *******************************************************************************************/
-DIGITAL_INPUT auto_subscribe,subscribe[32],unsubscribe[32]; 
-ANALOG_INPUT subscribe_channel#[32];
-STRING_INPUT subscribe_ip$[32][16];
+DIGITAL_INPUT auto_subscribe,subscribe[MAX_CHANNEL],unsubscribe[MAX_CHANNEL]; 
+ANALOG_INPUT subscribe_channel#[MAX_CHANNEL];
+STRING_INPUT subscribe_ip$[MAX_CHANNEL][16];
 
 STRING_OUTPUT debug$;
-STRING_OUTPUT subscribe_ip_fb$[32];
+STRING_OUTPUT subscribe_ip_fb$[MAX_CHANNEL];
 
 
 
 /*******************************************************************************************
   Parameters
 *******************************************************************************************/
-STRING_PARAMETER dsp_address$[64];
+STRING_PARAMETER dsp_address$[16];
 
  
 // Instantiate S#
