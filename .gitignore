@@ -361,4 +361,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-
+/SPlsWork
+DSP1283 AES67 Subscriber.ush
+DSP1283_AES67 Development_compiled.zip
+DSP1283_AES67 Development_archive.zip
+DSP1283_AES67 Development.smft
+DSP1283_AES67 Development.sig
+DSP1283_AES67 Development.lpz.hash
+DSP1283_AES67 Development.lpz
+DSP1283_AES67 Development_Manifest.arcv
