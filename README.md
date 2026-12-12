@@ -37,7 +37,7 @@ Pulse the unsubscribe signal for the channel.
 
 ### Automatic subscribe / unsubscribe
 If the auto_subscribe signal is high, writing a stream IP to subscribe_ip$ will cause an immediate subscribe to that IP without needing to pulse 
-subscribe. Likewise writing an empty string to subscribe_ip$ will cause an immediate unsubscribe.
+subscribe. Likewise writing an empty string to subscribe_ip$ will cause an immediate unsubscribe. This is the same behaviour as an NVX device.
 
 ## Example code
 I've left the SIMPL project in the repo that I used during development to test routing salvos. It's used by manually toggling signals in the debugger, there's no control panel.  
