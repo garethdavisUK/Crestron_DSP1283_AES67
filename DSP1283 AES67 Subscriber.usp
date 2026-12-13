@@ -10,6 +10,18 @@ Programmer: Gareth Davis (garethdav.is)
 Comments:
 */
 
+/*
+ * DSP1283 AES67 Subscriber.usp
+ * 
+ * This module instantiates the AES67DSP class and presents an interface to SIMPL
+ *
+ * Part of the DSP1283_AES67 project, see https://github.com/garethdavisUK/Crestron_DSP1283_AES67
+ *
+ * (C) 2026 Gareth Davis
+ * 
+ * Licenced under the MIT License. See LICENSE file in the project root for full license information.
+ */
+
 /*******************************************************************************************
   Compiler Directives
   (Uncomment and declare compiler directives as needed)

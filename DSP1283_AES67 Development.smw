@@ -36,6 +36,10 @@ EnType=0
 ZeroOnIoOk=0
 PIT=DSP1283_Test
 SGMethod=1
+Cmn1=Part of the DSP1283_AES67 project, \\see https://github.com/garethdavisUK/Crestro
+Cmn2=n_DSP1283_AES67\\\\(C) 2026 Gareth Davis\\ \\Licenced under the||1
+Cmn3=MIT License. \\See LICENSE file in the project root for full license||1
+Cmn4=information.\\ \\
 ]
 [
 ObjTp=Dv
