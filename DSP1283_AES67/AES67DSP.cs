@@ -1,4 +1,16 @@
-﻿using System;
+﻿/*
+ * AES67DSP.cs
+ * 
+ * This class provides methods to subscribe and unsubscribe to AES67 multicast streams on a Crestron DSP device.
+ *
+ * Part of the DSP1283_AES67 project, see https://github.com/garethdavisUK/Crestron_DSP1283_AES67
+ *
+ * (C) 2026 Gareth Davis
+ * 
+ * Licenced under the MIT License. See LICENSE file in the project root for full license information.
+ */
+
+using System;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;

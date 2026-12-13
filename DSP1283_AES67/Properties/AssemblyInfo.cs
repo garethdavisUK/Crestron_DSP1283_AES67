@@ -1,4 +1,14 @@
-﻿using System.Reflection;
+﻿/*
+ * AssemblyInfo.cs
+ * 
+ * Part of the DSP1283_AES67 project, see https://github.com/garethdavisUK/Crestron_DSP1283_AES67
+ *
+ * (C) 2026 Gareth Davis
+ * 
+ * Licenced under the MIT License. See LICENSE file in the project root for full license information.
+ */
+
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
