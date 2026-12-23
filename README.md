@@ -51,9 +51,9 @@ The processor running the driver needs to be able to write to UDP port 4440 at t
 
 You don't get the green tick boxes appearing on the matrix crosspoints in the Dante Controller routing view for subscriptions this driver creates, this is because the subscriptions don't reference the SDP session ID of the source. The subscriptions are visible from the controller device view though, and can be manually managed from there if needed. I did consider if it were possible to listen for SDP announcements in the driver to include in the subscription, but they are only broadcast on the media network, so do not reach a processor on a segregated control network. 
 
-The feedback only updates as a result of a successful action within the driver, it won't track other controllers changing the DSP subscriptions. Tracking external changes would require subscription to Dante multicast announcements, which also may not be visible to the controller on a segregated control network without additional config on the switching fabric, so it's currently out of scope.
+The feedback only updates as a result of a successful action within the driver, it won't track other controllers changing the DSP subscriptions. Tracking external changes would require subscription to Dante multicast announcements, which also may not be visible to the controller on a segregated control network, so it's currently out of scope.
 
-There's also not a huge amount of error checking, but the driver does wait for an OK acknowledgement before updating the feedback.
+There's also not a huge amount of error checking, but the driver does wait for an OK acknowledgement before updating the feedback. Although an OK is returned if you subscribe to a non existent stream.
 
 ## Development
 This was created by observing packet captures in Wireshark as I subscribed and unsubscribed to NVX streams on the DSP, then playing back those captures
